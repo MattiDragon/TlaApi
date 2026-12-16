@@ -1,7 +1,9 @@
 package io.github.mattidragon.tlaapi.testmod;
 
+import io.github.mattidragon.tlaapi.api.BuiltInRecipeCategory;
 import io.github.mattidragon.tlaapi.api.plugin.PluginContext;
 import io.github.mattidragon.tlaapi.api.plugin.TlaApiPlugin;
+import io.github.mattidragon.tlaapi.api.recipe.BasicTlaRecipe;
 import io.github.mattidragon.tlaapi.api.recipe.StableRecipeIdentifier;
 import io.github.mattidragon.tlaapi.api.recipe.TlaRecipeSerializer;
 import io.github.mattidragon.tlaapi.api.recipe.TlaStack;
@@ -54,5 +56,16 @@ public class TestPlugin implements TlaApiPlugin {
 
         // Remove stack
         context.removeStacks(i -> i instanceof TlaItemStack stack && stack.getItem() == Items.BAT_SPAWN_EGG);
+
+        var craftingCategory = context.getVanillaCategory(BuiltInRecipeCategory.CRAFTING_SHAPED).orElseThrow();
+
+        // Add a recipe to a vanilla category
+        context.addGenerator(manager -> {
+            return Stream.of(BasicTlaRecipe.builder(craftingCategory)
+                    .id(Identifier.of("tla_test", "dirt_to_button"))
+                    .input(Items.DIRT)
+                    .output(Items.ACACIA_BUTTON)
+                    .build());
+        });
     }
 }
