@@ -74,7 +74,14 @@ public sealed interface TlaIngredient permits TlaIngredient.Many, TlaStack {
      */
     @SuppressWarnings("deprecation")
     static TlaIngredient ofIngredient(Ingredient ingredient) {
-        return ingredient.isEmpty() ? EMPTY : ofStacks(ingredient.getMatchingItems().map(TlaStack::of).filter(i -> !i.isEmpty()).toList());
+        return ingredient.isEmpty() ? EMPTY : ofStacks(ingredient.getMatchingItems().map(TlaStack::of));
+    }
+
+    /**
+     * Creates a new ingredient from the provided vanilla ingredient.
+     */
+    static TlaIngredient ofTag(TagKey<Item> tag) {
+        return Registries.ITEM.getOptional(tag).map(named -> ofStacks(named.stream().map(TlaStack::of))).orElse(EMPTY);
     }
 
     /**

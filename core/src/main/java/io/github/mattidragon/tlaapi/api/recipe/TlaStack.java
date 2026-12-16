@@ -197,7 +197,7 @@ public sealed abstract class TlaStack implements Comparable<TlaStack>, TlaIngred
     public abstract Either<Fluid, Item> getVariant();
 
     public TlaIngredient asIngredient() {
-        return TlaIngredient.ofStacks(this);
+        return this;
     }
 
     public ComponentChanges getComponents() {
