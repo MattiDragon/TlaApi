@@ -38,6 +38,7 @@ import de.crafty.eiv.common.overlay.BlockingGuiComponent;
 import de.crafty.eiv.common.overlay.OverlayManager;
 import de.crafty.eiv.common.recipe.ItemViewRecipes;
 import de.crafty.eiv.common.recipe.ItemViewRecipes.ServerRecipeProvider;
+import de.crafty.eiv.common.recipe.ServerRecipeManager;
 import de.crafty.eiv.common.recipe.inventory.SlotContent;
 import io.github.mattidragon.tlaapi.api.BuiltInRecipeCategory;
 import io.github.mattidragon.tlaapi.api.client.StackDragHandler;
@@ -135,16 +136,30 @@ public class EivImplementation implements PluginContext, ClientPluginContextBack
 
         addGenerator(this::provideTypedServerRecipes);
 
-        ItemView.addRecipeProvider((FilteredRecipeProvider)this::provideServerRecipes);
-        ItemView.addReloadCallback(EivImplementation::onReload);
-        ItemView.registerRecipeWrapper(TlaEivRecipe.TYPE, TlaEivRecipe::getRecipeViews);
         if (firstRun) {
+            ItemView.addReloadCallback(() -> INSTANCE.onReload());
             ModdingPlatform.getInstance().addClientTickListener(() -> INSTANCE.onClientTick());
+            ItemView.addRecipeProvider((FilteredRecipeProvider)(output -> {
+                if (INSTANCE.bootstrapContext.getWorld() != null) {
+                    INSTANCE.provideServerRecipes(output);
+                }
+            }));
+            ItemView.registerRecipeWrapper(TlaEivRecipe.TYPE, TlaEivRecipe::getRecipeViews);
+            ModdingPlatform.getInstance().addServerAvailableListener(server -> {
+                if (server != null) {
+                    TlaApi.LOGGER.info("Server is ready. Re-triggering EIV flush and reload");
+                    ServerRecipeManager.INSTANCE.reload();
+                }
+            });
         }
     }
 
-    private static void onReload() {
-        // TODO: Register item sensitives/comparisons here
+    private void onReload() {
+        if (bootstrapContext.getWorld() == null) {
+            TlaApi.LOGGER.warn("EIV is attempting to init too early! The world doesn't exist yet!");
+            return;
+        }
+
         var providers = ItemViewRecipes.INSTANCE.getRecipeProviders();
         for (var i = 0; i < providers.size(); i++) {
             var provider = providers.get(i);
@@ -283,11 +298,14 @@ public class EivImplementation implements PluginContext, ClientPluginContextBack
                 .flatMap(recipe -> recipe.value().getDisplays().stream()
                         .flatMap(display -> typedServerRecipeGenerators.stream()
                             .filter(generator -> generator.getFirst() == display.serializer())
-                            .map(generator -> (TlaRecipe)generator.getSecond().apply(recipe.id(), Untyped.cast(display)))));
+                            .flatMap(generator -> generator.getSecond().apply(recipe.id(), Untyped.cast(display)))));
     }
 
     private void provideServerRecipes(List<IEivServerRecipe> output) {
-        RecipeManager manager = RecipeManager.of(bootstrapContext.getWorld());
+        RecipeManager manager = RecipeManager.of(
+                ServerRecipeManager.INSTANCE.getServer().getRegistryManager(),
+                ServerRecipeManager.INSTANCE.getVanillaRecipeManager()
+        );
 
         serverRecipeGenerators.stream()
             .flatMap(generator -> generator.apply(manager))
