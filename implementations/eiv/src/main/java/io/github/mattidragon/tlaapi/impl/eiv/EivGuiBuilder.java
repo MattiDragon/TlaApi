@@ -53,7 +53,11 @@ class EivGuiBuilder implements GuiBuilder {
 
             @Override
             public void render(DrawContext context, int mouseX, int mouseY, float tickDelta) {
-                context.drawTexture(RenderLayer::getGuiTextured, config.lightTexture(), x, y, config.u(), config.v(), config.width(), config.height(), config.textureWidth(), config.textureHeight());
+                context.drawTexture(RenderLayer::getGuiTextured, config.lightTexture(), x, y,
+                        config.u(), config.v(),
+                        config.width(), config.height(),
+                        config.textureWidth(), config.textureHeight()
+                );
                 super.render(context, mouseX, mouseY, tickDelta);
             }
         };
@@ -186,7 +190,12 @@ class EivGuiBuilder implements GuiBuilder {
 
     @Override
     public void addTooltip(int x, int y, int width, int height, List<Text> tooltip) {
-
+        final TlaBounds bounds = new TlaBounds(x, y, width, height);
+        elements.add((context, mouseX, mouseY, tickDelta) -> {
+            if (bounds.contains(mouseX, mouseY)) {
+                context.drawTooltip(MinecraftClient.getInstance().textRenderer, tooltip, mouseX, mouseY);
+            }
+        });
     }
 
     static abstract class WidgetBuilder implements WidgetConfig, Drawable {
@@ -200,8 +209,8 @@ class EivGuiBuilder implements GuiBuilder {
 
         @Override
         public void render(DrawContext context, int mouseX, int mouseY, float tickDelta) {
-            if (!tooltip.isEmpty()) {
-                context.drawTooltip(null, tooltip, mouseX, mouseY);
+            if (!tooltip.isEmpty() && getBounds().contains(mouseX, mouseY)) {
+                context.drawTooltip(MinecraftClient.getInstance().textRenderer, tooltip, mouseX, mouseY);
             }
         }
     }
