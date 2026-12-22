@@ -128,7 +128,23 @@ public class TlaApiJeiPlugin implements IModPlugin {
             )
             .map(recipe -> new PreparedRecipe(jeiHelpers, recipe))
             .collect(Collectors.groupingBy(PreparedRecipe::getCategory))
-            .forEach((category, recipes) -> registration.addRecipes(getRecipeType(category), recipes));
+            .forEach((category, recipes) -> {
+                try {
+                    // TODO: JEI requires the recipe to be an instance of CraftingRecipe or RecipeEntry
+                    //       when adding to the vanilla crafting recipe category. The PreparedRecipe needs to be converted
+                    //       to the correct type based on what the BuiltInCategory is
+                    //       Going to ignore exceptions here for now and allow other recipes to still be added in case one fails
+                    registration.addRecipes(getRecipeType(category), recipes);
+                } catch (Exception e) {
+                    recipes.forEach(recipe -> {
+                        try {
+                            registration.addRecipes(getRecipeType(category), List.of(recipe));
+                        } catch (Exception ee) {
+                            TlaApi.LOGGER.error("Failed to register recipe {} to category {}", recipe.getId(), recipe.getCategory(), ee);
+                        }
+                    });
+                }
+            });
     }
 
     @Override
