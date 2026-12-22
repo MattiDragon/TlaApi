@@ -1,6 +1,7 @@
 package io.github.mattidragon.tlaapi.impl.emi;
 
 import dev.emi.emi.api.EmiDragDropHandler;
+import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipe;
@@ -56,6 +57,7 @@ import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
+@EmiEntrypoint
 public class TlaApiEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {

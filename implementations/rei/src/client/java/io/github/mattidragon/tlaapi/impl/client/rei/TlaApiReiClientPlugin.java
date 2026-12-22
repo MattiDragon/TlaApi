@@ -18,6 +18,9 @@ import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
 import me.shedaniel.rei.api.common.plugins.PluginManager;
 import me.shedaniel.rei.api.common.registry.ReloadStage;
 
+import me.shedaniel.rei.forge.REIPluginClient;
+
+@REIPluginClient
 public class TlaApiReiClientPlugin implements REIClientPlugin {
     @Override
     public void preStage(PluginManager<REIClientPlugin> manager, ReloadStage stage) {

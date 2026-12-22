@@ -10,6 +10,9 @@ import me.shedaniel.rei.api.common.plugins.REICommonPlugin;
 import me.shedaniel.rei.api.common.registry.ReloadStage;
 import me.shedaniel.rei.api.common.registry.display.ServerDisplayRegistry;
 
+import me.shedaniel.rei.forge.REIPluginCommon;
+
+@REIPluginCommon
 public class TlaApiReiCommonPlugin implements REICommonPlugin {
     @Override
     public void preStage(PluginManager<REICommonPlugin> manager, ReloadStage stage) {
