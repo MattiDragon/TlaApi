@@ -22,7 +22,7 @@ dependencies {
     modCompileOnly(apiDependency(
         "https://api.modrinth.com/maven",
         rootProject.libs.eiv.fabric,
-        ".*(/api/|/builtin/|RecipeViewMenu|RecipeViewScreen|OptionalSlotRenderer|ItemViewRecipes|SlotContent|FluidStack|BlockingGuiComponent|OverlayManager|ItemFilters).*"
+        ".*(/api/|/builtin/|RecipeViewMenu|RecipeViewScreen|OptionalSlotRenderer|ItemViewRecipes|SlotContent|FluidStack|BlockingGuiComponent|OverlayManager|ItemFilters|ServerRecipeManager).*"
     ))
     modRuntimeOnly(rootProject.libs.eiv.fabric)
 }
