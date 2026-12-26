@@ -1,0 +1,8 @@
+{
+  "type": "testmod:test_recipe",
+  "input": "minecraft:stone",
+  "output": {
+    "id": "minecraft:stone",
+    "count": 2
+  }
+}

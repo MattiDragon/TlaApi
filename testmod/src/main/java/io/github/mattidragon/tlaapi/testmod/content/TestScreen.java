@@ -1,0 +1,45 @@
+package io.github.mattidragon.tlaapi.testmod.content;
+
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.text.Text;
+
+public class TestScreen extends HandledScreen<TestScreenHandler> {
+    public ItemStack filterA = Items.STONE.getDefaultStack();
+
+    public TestScreen(TestScreenHandler handler, PlayerInventory playerInventory, Text title) {
+        super(handler, playerInventory, title);
+    }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        context.fill(x, y, x + backgroundWidth, y + backgroundHeight, 0xffffffff);
+        super.render(context, mouseX, mouseY, delta);
+        context.fill(width / 2, height / 2, width / 2 + 18, height / 2 + 18, 0xffff0000);
+        context.drawItem(filterA, width / 2, height / 2);
+    }
+
+    @Override
+    protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
+
+    }
+
+    public int getWidth() {
+        return backgroundWidth;
+    }
+
+    public int getHeight() {
+        return backgroundHeight;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "tla-api",
+  "version": "${version}",
+  "name": "TLA-Api",
+  "description": "An abstraction layer over recipe viewer apis for minecraft.",
+  "authors": [
+    "MattiDragon"
+  ],
+  "contributors": [
+    "Sollace"
+  ],
+  "contact": {
+    "homepage": "https://github.com/MattiDragon/TlaApi",
+    "sources": "https://github.com/MattiDragon/TlaApi",
+    "issues": "https://github.com/MattiDragon/TlaApi/issues",
+    "discord": "https://discord.gg/26T5KK2PBv"
+  },
+  "license": "MIT",
+  "icon": "assets/tla-api/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.mattidragon.tlaapi.impl.fabric.FabricModdingPlatform"
+    ],
+    "client": [
+      "io.github.mattidragon.tlaapi.impl.client.fabric.TlaApiClientFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": ">=${fabric_version}"
+  }
+}

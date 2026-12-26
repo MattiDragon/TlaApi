@@ -4,6 +4,8 @@
 build/
 out/
 classes/
+lib/
+generated/
 
 # eclipse
 
@@ -38,3 +40,6 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# kotlin
+.kotlin/
